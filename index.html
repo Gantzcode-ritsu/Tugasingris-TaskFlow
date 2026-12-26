@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Smart Freelance & Hiring Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cursor Glow Effect -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="assets/logo.svg" alt="TaskFlow Logo" class="brand-logo" />
+        <span class="brand-name">TaskFlow</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#jobs">Jobs</a>
+        <a href="#talents">Company View</a>
+        <a href="#register">Apply / Register</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Light/Dark Mode" title="Toggle Theme">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+        </button>
+        <a href="#register" class="btn-primary btn-sm">Join Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero container">
+      <div class="hero-content reveal">
+        <span class="eyebrow">Smart Talent &amp; Job Matching</span>
+        <h1 class="serif">Connect your <span class="accent">skills</span> with the right company.</h1>
+        <p class="hero-subtitle">
+          TaskFlow lets job seekers showcase their skills and send their personal profile directly—while registered companies can browse, filter, and review every applicant's abilities in real time.
+        </p>
+        <div class="hero-cta">
+          <a href="#jobs" class="btn-primary">Browse Open Jobs</a>
+          <a href="#talents" class="btn-ghost">View Registered Workers</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong id="statJobs">4</strong>
+            <span>Open Jobs</span>
+          </div>
+          <div class="stat-item">
+            <strong id="statWorkers">4</strong>
+            <span>Registered Workers</span>
+          </div>
+          <div class="stat-item">
+            <strong id="statCompanies">3</strong>
+            <span>Partner Companies</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal delay-1">
+        <div class="hero-card-glow">
+          <img src="assets/logo.svg" alt="TaskFlow Brand Mark" class="hero-logo" />
+          <div class="floating-badge badge-top">
+            <span class="dot"></span> Live Applicant Feed
+          </div>
+          <div class="floating-badge badge-bottom">
+            ✓ Skill-Verified Profiles
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN JOBS SECTION -->
+    <section id="jobs" class="section container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">For Job Seekers</span>
+          <h2 class="serif">Available Jobs</h2>
+          <p class="section-desc">Choose a job that matches your skills and apply with your personal details.</p>
+        </div>
+        <div class="filter-group" id="jobFilters">
+          <button class="filter-chip active" data-filter="All">All</button>
+          <button class="filter-chip" data-filter="Web Dev">Web Dev</button>
+          <button class="filter-chip" data-filter="UI/UX">UI/UX</button>
+          <button class="filter-chip" data-filter="Data">Data</button>
+          <button class="filter-chip" data-filter="Content">Content</button>
+        </div>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- REGISTER / APPLY FORM SECTION -->
+    <section id="register" class="section container">
+      <div class="register-wrapper reveal">
+        <div class="register-info">
+          <span class="eyebrow">Worker Registration &amp; Job Application</span>
+          <h2 class="serif">Submit your profile &amp; skills</h2>
+          <p>
+            Fill out your personal information, list the skills you have, and choose the job you want to take. Your profile will instantly appear in the <strong>Company View</strong> so companies can inspect your capabilities.
+          </p>
+          <ul class="benefit-list">
+            <li><span class="check">✓</span> Instant skill visibility for registered companies</li>
+            <li><span class="check">✓</span> Interactive skill tags (type &amp; press Enter or comma)</li>
+            <li><span class="check">✓</span> Saved locally in your browser during presentation</li>
+          </ul>
+        </div>
+
+        <form class="form-card" id="workerForm">
+          <div class="form-grid">
+            <label>
+              Full Name *
+              <input type="text" id="workerName" placeholder="e.g., Raka Pratama" required />
+            </label>
+            <label>
+              Email Address *
+              <input type="email" id="workerEmail" placeholder="e.g., raka@email.com" required />
+            </label>
+            <label>
+              Phone / WhatsApp *
+              <input type="tel" id="workerPhone" placeholder="e.g., 0812-3456-7890" required />
+            </label>
+            <label>
+              Location *
+              <input type="text" id="workerLocation" placeholder="e.g., Bandung, ID" required />
+            </label>
+          </div>
+
+          <label>
+            Selected Job Position *
+            <select id="workerJob" required>
+              <option value="Frontend Web Developer — NovaTech">Frontend Web Developer — NovaTech</option>
+              <option value="UI/UX Designer — BrightStudio">UI/UX Designer — BrightStudio</option>
+              <option value="Data Analyst Intern — FinPulse">Data Analyst Intern — FinPulse</option>
+              <option value="Technical Content Writer — CloudNine">Technical Content Writer — CloudNine</option>
+            </select>
+          </label>
+
+          <label>
+            Portfolio / LinkedIn URL
+            <input type="url" id="workerPortfolio" placeholder="https://..." />
+          </label>
+
+          <label>
+            Your Skills * (separate with commas)
+            <input type="text" id="workerSkills" placeholder="e.g., HTML, CSS, JavaScript, Figma" required />
+          </label>
+
+          <label>
+            Short Bio / Personal Statement
+            <textarea id="workerBio" rows="3" placeholder="Tell companies briefly about your experience and strengths..."></textarea>
+          </label>
+
+          <button type="submit" class="btn-primary btn-block">Submit Application &amp; Profile</button>
+          <p class="form-success" id="formSuccess">✓ Application submitted! Check the <strong>Company View</strong> section below.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- COMPANY DASHBOARD: VIEW REGISTERED WORKERS -->
+    <section id="talents" class="section container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">For Registered Companies</span>
+          <h2 class="serif">Registered Workers &amp; Skills</h2>
+          <p class="section-desc">Search applicants by name, job title, or specific skill to find the best match.</p>
+        </div>
+        <div class="search-box">
+          <input type="text" id="talentSearch" placeholder="Search skill (e.g., Figma, Python, HTML)..." />
+        </div>
+      </div>
+
+      <div class="talents-grid" id="talentsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="TaskFlow Logo" class="brand-logo" />
+        <span class="brand-name">TaskFlow</span>
+      </div>
+      <p>&copy; 2026 TaskFlow Prototype. Built with HTML, CSS &amp; Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Applicant Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <button class="close-btn" id="closeModalBtn">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
