@@ -87,42 +87,16 @@ let activeJobFilter = "All";
 // ===== Theme Toggle (Light / Dark) =====
 const htmlEl = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
 
 const savedTheme = localStorage.getItem("taskflow_theme") || "light";
 htmlEl.setAttribute("data-theme", savedTheme);
-themeIcon.textContent = savedTheme === "dark" ? "☀️" : "🌙";
 
 themeToggle.addEventListener("click", () => {
   const current = htmlEl.getAttribute("data-theme");
   const next = current === "dark" ? "light" : "dark";
   htmlEl.setAttribute("data-theme", next);
   localStorage.setItem("taskflow_theme", next);
-  themeIcon.textContent = next === "dark" ? "☀️" : "🌙";
 });
-
-// ===== Interactive Cursor Glow =====
-const cursorGlow = document.getElementById("cursorGlow");
-window.addEventListener("mousemove", (e) => {
-  cursorGlow.style.left = e.clientX + "px";
-  cursorGlow.style.top = e.clientY + "px";
-});
-
-// ===== Scroll Reveal Animation =====
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-
-function observeReveals() {
-  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-}
 
 // ===== Render Jobs =====
 function renderJobs() {
@@ -130,7 +104,7 @@ function renderJobs() {
   const filtered = activeJobFilter === "All" ? jobs : jobs.filter(j => j.category === activeJobFilter);
 
   grid.innerHTML = filtered.map(job => `
-    <article class="job-card reveal visible">
+    <article class="job-card">
       <div class="job-top">
         <span class="job-tag">${job.category}</span>
         <span class="job-salary">${job.salary}</span>
@@ -182,7 +156,7 @@ function renderWorkers(query = "") {
   grid.innerHTML = filtered.map(w => {
     const initials = w.name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
     return `
-      <article class="talent-card reveal visible">
+      <article class="talent-card">
         <div class="talent-head">
           <div class="avatar">${initials}</div>
           <div class="talent-meta">
@@ -244,8 +218,8 @@ window.openWorkerModal = function(id) {
 
   modalContent.innerHTML = `
     <span class="eyebrow">Applicant Profile</span>
-    <h2 class="serif" style="margin-bottom: 4px;">${w.name}</h2>
-    <p style="color: var(--accent); font-weight: 600; font-size: 0.92rem;">${w.job}</p>
+    <h2 style="margin-bottom: 4px;">${w.name}</h2>
+    <p style="font-weight: 600; font-size: 0.92rem;">${w.job}</p>
     <div class="detail-list">
       <div><strong>Email:</strong> ${w.email}</div>
       <div><strong>Phone / WA:</strong> ${w.phone}</div>
@@ -268,4 +242,51 @@ detailModal.addEventListener("click", (e) => {
 // Init
 renderJobs();
 renderWorkers();
-observeReveals();
+
+// ===== Interaksi =====
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Spotlight pada kartu mengikuti kursor
+document.addEventListener("pointermove", (e) => {
+  const card = e.target.closest(".job-card, .talent-card, .preview");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--x", `${e.clientX - r.left}px`);
+  card.style.setProperty("--y", `${e.clientY - r.top}px`);
+});
+
+// Cursor glow (hanya untuk mouse)
+if (!calm && matchMedia("(pointer: fine)").matches) {
+  const glow = document.createElement("div");
+  glow.className = "cursor-glow";
+  document.body.append(glow);
+  addEventListener("pointermove", (e) => {
+    glow.style.opacity = 1;
+    glow.style.translate = `${e.clientX}px ${e.clientY}px`;
+  });
+  document.documentElement.addEventListener("pointerleave", () => (glow.style.opacity = 0));
+}
+
+// Animasi muncul saat scroll
+if (!calm && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.filter(e => e.isIntersecting).forEach(({ target }, i) => {
+      target.style.setProperty("--d", `${i * 0.09}s`);
+      target.classList.replace("rv", "in");
+      io.unobserve(target);
+    });
+  }, { rootMargin: "0px 0px -40px 0px" });
+
+  const reveal = (selector) => document.querySelectorAll(selector).forEach(el => {
+    el.classList.add("rv");
+    io.observe(el);
+  });
+  reveal(".hero-content > *, .preview, .section-head, .register-info, .form-card, .job-card, .talent-card");
+
+  // Kartu yang dirender ulang oleh filter atau pendaftar baru
+  [["jobsGrid", ".job-card"], ["talentsGrid", ".talent-card"]].forEach(([id, card]) => {
+    new MutationObserver(() => {
+      if (document.activeElement.id !== "talentSearch") reveal(`#${id} ${card}`);
+    }).observe(document.getElementById(id), { childList: true });
+  });
+}
