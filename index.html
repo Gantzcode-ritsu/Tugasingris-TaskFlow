@@ -7,12 +7,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Cursor Glow Effect -->
-  <div class="cursor-glow" id="cursorGlow"></div>
 
   <!-- Navbar -->
   <header class="navbar">
@@ -29,7 +27,7 @@
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle Light/Dark Mode" title="Toggle Theme">
-          <span class="theme-icon" id="themeIcon">🌙</span>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
         </button>
         <a href="#register" class="btn-primary btn-sm">Join Now</a>
       </div>
@@ -39,11 +37,10 @@
   <main>
     <!-- HERO SECTION -->
     <section id="home" class="hero container">
-      <div class="hero-content reveal">
-        <span class="eyebrow">Smart Talent &amp; Job Matching</span>
-        <h1 class="serif">Connect your <span class="accent">skills</span> with the right company.</h1>
+      <div class="hero-content">
+        <h1 >Connect your <span class="accent">skills</span> with the right company.</h1>
         <p class="hero-subtitle">
-          TaskFlow lets job seekers showcase their skills and send their personal profile directly—while registered companies can browse, filter, and review every applicant's abilities in real time.
+          Job seekers share their skills and profile in one form. Companies search and review every applicant by skill.
         </p>
         <div class="hero-cta">
           <a href="#jobs" class="btn-primary">Browse Open Jobs</a>
@@ -59,30 +56,24 @@
             <span>Registered Workers</span>
           </div>
           <div class="stat-item">
-            <strong id="statCompanies">3</strong>
+            <strong id="statCompanies">4</strong>
             <span>Partner Companies</span>
           </div>
         </div>
       </div>
-      <div class="hero-visual reveal delay-1">
-        <div class="hero-card-glow">
-          <img src="assets/logo.svg" alt="TaskFlow Brand Mark" class="hero-logo" />
-          <div class="floating-badge badge-top">
-            <span class="dot"></span> Live Applicant Feed
-          </div>
-          <div class="floating-badge badge-bottom">
-            ✓ Skill-Verified Profiles
-          </div>
-        </div>
+      <div class="preview">
+        <div class="preview-head">Sample applicants</div>
+        <div class="preview-row"><strong>Nadia Putri</strong><p>UI/UX Designer, BrightStudio</p><div class="skill-tags"><span class="skill-tag">Figma</span><span class="skill-tag">Prototyping</span><span class="skill-tag">User Research</span></div></div>
+        <div class="preview-row"><strong>Dimas Saputra</strong><p>Frontend Web Developer, NovaTech</p><div class="skill-tags"><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span><span class="skill-tag">JavaScript</span><span class="skill-tag">React</span></div></div>
+        <div class="preview-row"><strong>Alya Rahma</strong><p>Data Analyst Intern, FinPulse</p><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">Excel</span></div></div>
       </div>
     </section>
 
     <!-- OPEN JOBS SECTION -->
     <section id="jobs" class="section container">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div>
-          <span class="eyebrow">For Job Seekers</span>
-          <h2 class="serif">Available Jobs</h2>
+          <h2 >Available Jobs</h2>
           <p class="section-desc">Choose a job that matches your skills and apply with your personal details.</p>
         </div>
         <div class="filter-group" id="jobFilters">
@@ -101,17 +92,16 @@
 
     <!-- REGISTER / APPLY FORM SECTION -->
     <section id="register" class="section container">
-      <div class="register-wrapper reveal">
+      <div class="register-wrapper">
         <div class="register-info">
-          <span class="eyebrow">Worker Registration &amp; Job Application</span>
-          <h2 class="serif">Submit your profile &amp; skills</h2>
+          <h2 >Submit your profile &amp; skills</h2>
           <p>
             Fill out your personal information, list the skills you have, and choose the job you want to take. Your profile will instantly appear in the <strong>Company View</strong> so companies can inspect your capabilities.
           </p>
           <ul class="benefit-list">
-            <li><span class="check">✓</span> Instant skill visibility for registered companies</li>
-            <li><span class="check">✓</span> Interactive skill tags (type &amp; press Enter or comma)</li>
-            <li><span class="check">✓</span> Saved locally in your browser during presentation</li>
+            <li>Instant skill visibility for registered companies</li>
+            <li>Interactive skill tags (type &amp; press Enter or comma)</li>
+            <li>Saved locally in your browser during presentation</li>
           </ul>
         </div>
 
@@ -161,17 +151,16 @@
           </label>
 
           <button type="submit" class="btn-primary btn-block">Submit Application &amp; Profile</button>
-          <p class="form-success" id="formSuccess">✓ Application submitted! Check the <strong>Company View</strong> section below.</p>
+          <p class="form-success" id="formSuccess">Application submitted! Check the <strong>Company View</strong> section below.</p>
         </form>
       </div>
     </section>
 
     <!-- COMPANY DASHBOARD: VIEW REGISTERED WORKERS -->
     <section id="talents" class="section container">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div>
-          <span class="eyebrow">For Registered Companies</span>
-          <h2 class="serif">Registered Workers &amp; Skills</h2>
+          <h2 >Registered Workers &amp; Skills</h2>
           <p class="section-desc">Search applicants by name, job title, or specific skill to find the best match.</p>
         </div>
         <div class="search-box">
