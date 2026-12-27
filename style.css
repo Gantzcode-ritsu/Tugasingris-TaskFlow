@@ -1,0 +1,101 @@
+:root{color-scheme:light;--bg:#f8f7f5;--surface:#fff;--soft:#f1efec;--border:#e4e1dd;--text:#1c1a18;--muted:#66605a;--accent:#c2410c;--accent-dark:#9a3412;--on-accent:#fff}
+[data-theme="dark"]{color-scheme:dark;--bg:#121110;--surface:#1a1917;--soft:#24221f;--border:#33302c;--text:#f3f1ee;--muted:#a8a29b;--accent:#fb8a3c;--accent-dark:#fda461;--on-accent:#1c0f06}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+h1,h2,h3{line-height:1.2;font-weight:600}
+a{color:inherit}
+.accent{color:var(--accent)}
+.container{max-width:1120px;margin:0 auto;padding-inline:24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.navbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border)}
+.nav-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand-logo{width:32px;height:32px;border-radius:8px}
+.brand-name{font-weight:600;font-size:1.125rem}
+.nav-links,.nav-actions{display:flex;align-items:center;gap:24px}
+.nav-actions{gap:8px}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.875rem;font-weight:500}
+.nav-links a:hover{color:var(--text)}
+.theme-toggle{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer}
+.theme-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sun,[data-theme="dark"] .moon{display:none}
+[data-theme="dark"] .sun{display:block}
+.btn-primary,.btn-ghost{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid transparent;font:600 .875rem 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-sm{min-height:36px;padding:0 16px}
+.btn-block{width:100%}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;padding-block:80px}
+.hero h1{font-size:clamp(2.25rem,4.5vw,3.25rem);letter-spacing:-.02em;margin-bottom:20px}
+.hero-subtitle{color:var(--muted);font-size:1.0625rem;max-width:52ch;margin-bottom:32px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
+.hero-stats{display:flex;gap:40px;border-top:1px solid var(--border);padding-top:24px}
+.stat-item strong{display:block;font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.stat-item span{color:var(--muted);font-size:.8125rem}
+.preview{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 24px 48px -24px rgb(28 20 10/.18)}
+.preview-head,.preview-row{display:flex;justify-content:space-between;gap:16px;padding:16px 20px}
+.preview-head{font-weight:600;font-size:.875rem;border-bottom:1px solid var(--border)}
+.preview-row{display:block}
+.preview-row+.preview-row{border-top:1px solid var(--border)}
+.preview-row p{color:var(--muted);font-size:.8125rem;margin-bottom:8px}
+.preview-row .skill-tags{margin:0}
+.section{padding-block:64px;border-top:1px solid var(--border)}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
+.section h2{font-size:1.75rem;letter-spacing:-.01em;margin-bottom:8px}
+.section-desc{color:var(--muted)}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px}
+.filter-chip{height:36px;padding:0 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font:500 .875rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.filter-chip:hover{color:var(--text);border-color:var(--muted)}
+.filter-chip.active{background:var(--text);border-color:var(--text);color:var(--bg)}
+.jobs-grid,.talents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.job-card,.talent-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s}
+.job-card:hover,.talent-card:hover{border-color:var(--muted)}
+.job-top{display:flex;justify-content:space-between;align-self:stretch;margin-bottom:12px;font-size:.8125rem}
+.job-tag{color:var(--muted)}
+.job-salary{font-weight:600;font-variant-numeric:tabular-nums}
+.job-company,.talent-meta span,.talent-bio{color:var(--muted);font-size:.875rem}
+.job-company{margin-bottom:16px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.skill-tag{font-size:.75rem;font-weight:500;padding:2px 8px;border-radius:4px;background:var(--soft)}
+.job-card>button,.talent-card>button{margin-top:auto}
+.talent-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:600;font-size:.875rem;flex-shrink:0}
+.talent-job{font-size:.875rem;font-weight:600;margin-bottom:8px}
+.talent-bio{margin-bottom:16px}
+.register-wrapper{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.register-info p{color:var(--muted);margin-bottom:24px}
+.benefit-list{list-style:disc;padding-left:20px;font-size:.875rem;display:grid;gap:8px}
+.form-card{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:flex;flex-direction:column;gap:8px;font-size:.8125rem;font-weight:600}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:400 .875rem 'Plus Jakarta Sans',system-ui,sans-serif}
+.search-box input{width:300px;max-width:100%}
+.form-success{display:none;padding:12px;border:1px solid var(--border);border-left:3px solid #16a34a;border-radius:8px;font-size:.875rem}
+.form-success.show{display:block}
+.footer{border-top:1px solid var(--border);padding-block:32px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:.8125rem}
+.modal-backdrop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgb(0 0 0/.55)}
+.modal-backdrop.open{display:flex}
+.modal{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px}
+.close-btn{position:absolute;top:12px;right:16px;border:0;background:none;color:var(--muted);font-size:1.5rem;cursor:pointer}
+.eyebrow{display:block;color:var(--muted);font-size:.8125rem;margin-bottom:8px}
+.detail-list{display:grid;gap:8px;margin:16px 0;font-size:.875rem;overflow-wrap:anywhere}
+@media(max-width:900px){.hero,.jobs-grid,.talents-grid,.register-wrapper{grid-template-columns:minmax(0,1fr);gap:32px}.nav-links{display:none}.hero{padding-block:48px}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.form-card{padding:20px}.nav-actions .btn-primary{display:none}}
+
+/* Interaksi: cursor glow, button glow, spotlight, scroll reveal */
+.cursor-glow{position:fixed;top:0;left:0;width:480px;height:480px;margin:-240px 0 0 -240px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%);pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s}
+.navbar{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px)}
+.btn-primary,.btn-ghost{transition:background .2s,border-color .2s,box-shadow .25s,translate .2s}
+.btn-primary{box-shadow:0 4px 16px -4px color-mix(in srgb,var(--accent) 50%,transparent)}
+.btn-primary:hover,.btn-primary:focus-visible{translate:0 -2px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent),0 0 28px color-mix(in srgb,var(--accent) 65%,transparent)}
+.btn-ghost:hover,.theme-toggle:hover,.filter-chip:hover{border-color:var(--accent);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 35%,transparent)}
+.job-card,.talent-card,.preview{background:radial-gradient(260px circle at var(--x,50%) var(--y,-300px),color-mix(in srgb,var(--accent) 11%,transparent),transparent),var(--surface)}
+.job-card:hover,.talent-card:hover{border-color:var(--accent)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.rv{opacity:0}
+.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+@keyframes rise{from{opacity:0;translate:0 28px}}
